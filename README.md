@@ -11,7 +11,6 @@ A queue and appointment management web app, built by our team during a hackathon
 ## Built with
 
 HTML, CSS, JavaScript and Supabase (database and authentication).
-The `backend` folder holds an Express and MongoDB appointment API that the current pages do not call.
 
 ## Setup
 
@@ -21,6 +20,7 @@ See [SUPABASE-SETUP.md](SUPABASE-SETUP.md). Note: `supabase-schema.sql` covers o
 
 Hackathon prototype. Do not use it with real customer data.
 
-## Team
+## Screenshots
 
-- Add team member names here
+![Home page](queueflow-index.png)
+![Staff login](queueflow-staff-login.png)
