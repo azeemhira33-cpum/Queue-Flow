@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>QueueFlow | Staff Dashboard</title>
+
+  <link rel="stylesheet" href="web.css">
+
+  <style>
+    /* FIX GLOBAL WEB.CSS GRID */
+    body {
+      display: block !important;
+      grid-template-columns: 1fr !important;
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      background: #0b0b0c;
+      color: #f4f4f5;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+    }
+
+    .staff-dashboard {
+      display: block;
+      width: 100% !important;
+      max-width: 1440px !important;
+      min-height: 100vh;
+      margin: 0 auto !important;
+      padding: 30px clamp(16px, 4vw, 55px);
+      box-sizing: border-box;
+    }
+
+    .staff-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #333;
+    }
+
+    .staff-header h1 {
+      margin: 0;
+      font-family: "Sora", sans-serif;
+      font-size: 32px;
+    }
+
+    .staff-header p {
+      margin: 6px 0 0;
+      color: #aaa;
+    }
+
+    .staff-card {
+      width: 100%;
+      background: #171717;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 22px;
+      box-sizing: border-box;
+    }
+
+    .staff-card h2 {
+      color: #ff4757;
+      margin: 0 0 18px;
+      font-family: "Sora", sans-serif;
+      font-size: 21px;
+    }
+
+    .staff-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 25px;
+      color: #ccc;
+      line-height: 1.8;
+    }
+
+    .staff-info p {
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .staff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .staff-actions button,
+    #staff-logout {
+      padding: 11px 18px;
+      border: 1px solid #e3182b;
+      border-radius: 7px;
+      background: #e3182b;
+      color: white;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .staff-actions button:hover,
+    #staff-logout:hover {
+      background: #b30c1d;
+      transform: translateY(-2px);
+    }
+
+    .staff-actions button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .staff-message {
+      color: #ccc;
+      margin-top: 18px;
+      min-height: 20px;
+    }
+
+    #current-customer {
+      color: #ddd;
+      line-height: 1.8;
+    }
+
+    #current-customer h3 {
+      color: #ff4757;
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    #current-customer p {
+      margin: 6px 0;
+    }
+
+    @media (max-width: 650px) {
+      .staff-dashboard {
+        padding: 20px 14px;
+      }
+
+      .staff-card {
+        padding: 18px;
+      }
+
+      .staff-info {
+        grid-template-columns: 1fr;
+      }
+
+      .staff-actions {
+        flex-direction: column;
+      }
+
+      .staff-actions button {
+        width: 100%;
+      }
+
+      .staff-header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="staff-dashboard">
+
+    <header class="staff-header">
+      <div>
+        <h1>QueueFlow</h1>
+        <p>Staff Dashboard</p>
+      </div>
+
+      <button id="staff-logout" type="button">
+        Logout
+      </button>
+    </header>
+
+    <!-- STAFF INFORMATION -->
+    <section class="staff-card">
+
+      <h2>Welcome, <span id="staff-name">Staff</span></h2>
+
+      <div class="staff-info">
+
+        <p>
+          <strong>Email:</strong>
+          <span id="staff-email"></span>
+        </p>
+
+        <p>
+          <strong>Organization:</strong>
+          <span id="staff-organization"></span>
+        </p>
+
+        <p>
+          <strong>Assigned Counter:</strong>
+          <span id="staff-counter"></span>
+        </p>
+
+        <p>
+          <strong>Shift:</strong>
+          <span id="staff-shift"></span>
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CURRENT CUSTOMER -->
+    <section class="staff-card">
+
+      <h2>Current Customer</h2>
+
+      <div id="current-customer">
+        <p>No customer information loaded yet.</p>
+      </div>
+
+      <div class="staff-actions">
+
+        <button id="call-next" type="button">
+          Call Next Customer
+        </button>
+
+        <button id="mark-serving" type="button">
+          Mark as Serving
+        </button>
+
+        <button id="complete-customer" type="button">
+          Complete Customer
+        </button>
+
+      </div>
+
+      <p
+        id="staff-message"
+        class="staff-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </section>
+
+  </main>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="staff-dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueFlow Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<aside class="sidebar">
+  <div class="brand">Queue<span>Flow</span></div>
+  <nav id="nav">
+  <button class="nav-btn active" data-view="overview">Overview</button>
+  <button class="nav-btn" data-view="appointments">Appointments</button>
+  <button class="nav-btn" data-view="counters">Counters</button>
+  <button class="nav-btn" data-view="services">Services</button>
+  <button class="nav-btn" data-view="depts">Hours and slots</button>
+  <button class="nav-btn" data-view="staff">Staff</button>
+  <button class="nav-btn" data-view="admins">Manage Admins</button>
+</nav>
+
+  <div class="crew" role="img" aria-label="404 Crew, groups of services">
+    <span class="crew-404" data-text="404">404</span><span class="crew-name">Crew</span>
+    <small>groups of services</small>
+  </div>
+  <div class="whoami">Signed in as <strong>Administrator</strong></div>
+<button id="logout-btn" class="primary" type="button">
+  Logout
+</button>
+</aside>
+
+<main>
+  <header class="topbar">
+    <h1 id="page-title">Overview</h1>
+    <div class="tools">
+      <label>Organization type <select id="place"></select></label>
+      <a href="booking.html" style="color:inherit;text-decoration:none;font-size:13px;opacity:.85">Customer booking ↗</a>
+      <span class="live" title="Refreshes every 5 seconds"><i></i>Live</span>
+    </div>
+  </header>
+
+  <section id="overview" class="view active">
+    <div class="board" id="board" aria-label="Now serving"></div>
+    <div class="stats" id="stats"></div>
+    <div class="split">
+      <div class="panel"><h3>People waiting, by hour</h3><div class="bars" id="bars"></div></div>
+      <div class="panel insight"><h3>Insight for managers</h3><p id="insight"></p></div>
+    </div>
+  </section>
+
+  <section id="counters" class="view"><div class="cards" id="counter-list"></div></section>
+
+ <section id="services" class="view">
+  <form id="service-form" class="panel form-row" novalidate>
+    <label>
+      Service name
+      <input id="svc-name" type="text" placeholder="e.g. Fee Queries">
+    </label>
+
+    <label>
+      Department
+      <select id="svc-dept"></select>
+    </label>
+
+    <label>
+      Average time (minutes)
+      <input id="svc-min" type="number" min="1" max="120" value="5">
+    </label>
+
+    <div>
+      <label>Assigned counters</label>
+      <div id="svc-counter-options"></div>
+    </div>
+
+    <button type="submit" class="primary">Add service</button>
+    <p id="svc-error" class="error" role="alert"></p>
+  </form>
+
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Department</th>
+          <th>Average time</th>
+          <th>Assigned counters</th>
+        </tr>
+      </thead>
+      <tbody id="svc-body"></tbody>
+    </table>
+  </div>
+</section>
+
+  <section id="depts" class="view">
+    <p class="hint">Each department sets its opening hours, break, slot length and how many people can book one slot. Edit a value and press Tab to save it.</p>
+    <p id="dept-error" class="error" role="alert"></p>
+    <div class="panel table-wrap"><table>
+      <thead><tr><th>Department</th><th>Opens</th><th>Closes</th><th>Break from</th><th>Break to</th><th>Minutes per slot</th><th>Max per slot</th><th>Bookings per day</th></tr></thead>
+      <tbody id="dept-body"></tbody></table></div>
+  </section>
+
+  
+<section id="staff" class="view">
+
+  <div class="panel">
+    <h2>Add New Staff</h2>
+
+    <form id="add-staff-form">
+      <div class="form-grid">
+
+        <div>
+          <label for="staff-name">Full Name</label>
+          <input type="text" id="staff-name" placeholder="Enter staff name" required>
+        </div>
+
+        <div>
+          <label for="staff-email">Email Address</label>
+          <input type="email" id="staff-email" placeholder="Enter staff email" required>
+        </div>
+
+        <div>
+          <label for="staff-password">Password</label>
+          <input type="password" id="staff-password" placeholder="Minimum 8 characters" minlength="8" required>
+        </div>
+
+        <div>
+          <label for="staff-counter">Assign Counter</label>
+          <select id="staff-counter">
+            <option value="">No counter assigned</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="staff-shift">Shift</label>
+          <select id="staff-shift">
+            <option value="Morning">Morning</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button type="submit">Create Staff Account</button>
+      <p id="staff-form-message"></p>
+    </form>
+  </div>
+
+  <div class="panel table-wrap">
+    <h2>Staff Management</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Counter</th>
+          <th>Serving</th>
+          <th>Served today</th>
+          <th>Workload</th>
+        </tr>
+      </thead>
+      <tbody id="staff-body"></tbody>
+    </table>
+  </div>
+
+</section>
+
+  
+  <section id="admins" class="view">
+    <div class="panel">
+      <h3>Manage Administrators</h3>
+      <p class="hint">Add or remove QueueFlow administrators.</p>
+
+      <form id="admin-form" class="form-row" novalidate>
+        <label>
+          Administrator email
+          <input
+            id="admin-email"
+            type="email"
+            placeholder="admin@example.com"
+            required
+          >
+        </label>
+
+        <label>
+          Administrator User ID
+          <input
+            id="admin-user-id"
+            type="text"
+            placeholder="Supabase Auth User ID"
+            required
+          >
+        </label>
+
+        <button type="submit" class="primary">
+          Add Administrator
+        </button>
+
+        <p id="admin-message" class="hint" role="status"></p>
+      </form>
+    </div>
+
+    <div class="panel table-wrap">
+      <h3>Registered Administrators</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>User ID</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="admin-list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+<section id="appointments" class="view">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
+      <div>
+        <h3>Customer Appointments</h3>
+        <p class="hint">Bookings submitted through the customer booking page.</p>
+      </div>
+      <button type="button" id="refresh-appointments" class="primary">
+        Refresh
+      </button>
+    </div>
+
+    <p id="appointments-message" class="hint">Select Appointments to load bookings.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Organization</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Service</th>
+            <th>Assigned Counter</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="appointments-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="hack.js"></script>
+</body>
+</html>
